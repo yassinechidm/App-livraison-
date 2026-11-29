@@ -8,9 +8,21 @@
     "scheme": "quicklylivraison",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.quickly.livraison"
     },
     "android": {
+      "package": "quickly.myapp",
+      "versionCode": 2,
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyDWlDCjLf_BL85fhXhdLHOqOvgVKSjVbbw"
+        }
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -42,6 +54,13 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "a7a25fb3-6b5a-446f-9a77-835a41de6d8d"
+      }
+    },
+    "owner": "yassinechidmi20"
   }
 }
