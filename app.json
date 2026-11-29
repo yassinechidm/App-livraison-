@@ -12,8 +12,8 @@
       "bundleIdentifier": "com.quickly.livraison"
     },
     "android": {
-      "package": "com.quickly.livraison",
-      "versionCode": 1,
+      "package": "quickly.myapp",
+      "versionCode": 2,
       "config": {
         "googleMaps": {
           "apiKey": "AIzaSyDWlDCjLf_BL85fhXhdLHOqOvgVKSjVbbw"
