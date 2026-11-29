@@ -54,6 +54,13 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "a7a25fb3-6b5a-446f-9a77-835a41de6d8d"
+      }
+    },
+    "owner": "yassinechidmi20"
   }
 }
