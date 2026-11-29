@@ -13,6 +13,15 @@
         "buildType": "apk"
       }
     },
+    "essai": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://quickly-essai.achraf-tk-78.workers.dev"
+      }
+    },
     "production": {
       "android": {
         "buildType": "app-bundle"

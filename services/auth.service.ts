@@ -13,7 +13,7 @@ import {
     SignUpCredentials,
 } from "@/types/auth.types";
 import { UserRole } from "@/types/user.types";
-import { Session, User } from "@supabase/supabase-js";
+import { Session, User } from "@/types/session.types";
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
 

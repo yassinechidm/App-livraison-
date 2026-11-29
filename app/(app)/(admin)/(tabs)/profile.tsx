@@ -5,7 +5,7 @@ import {
     adminService,
 } from "@/services/admin.service";
 import { authService } from "@/services/auth.service";
-import { User } from "@supabase/supabase-js";
+import { User } from "@/types/session.types";
 import { LogOut, ShieldCheck, TrendingUp, Users } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import {

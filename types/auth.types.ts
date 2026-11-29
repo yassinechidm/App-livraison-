@@ -1,4 +1,4 @@
-import { Session, User } from "@supabase/supabase-js";
+import { Session, User } from "@/types/session.types";
 import { UserRole } from "./user.types";
 
 export type AuthStatus =

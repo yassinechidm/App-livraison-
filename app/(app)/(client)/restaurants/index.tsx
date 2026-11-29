@@ -9,9 +9,10 @@ import {
 import { Restaurant } from "@/types/restaurant.types";
 import { useRouter } from "expo-router";
 import { ArrowLeft, Heart, Search, X } from "lucide-react-native";
+import { Image } from "expo-image";
 import { useEffect, useState } from "react";
 import {
-    Image,
+    FlatList,
     ScrollView,
     StyleSheet,
     Text,
@@ -153,10 +154,26 @@ export default function RestaurantsListScreen() {
         </ScrollView>
       </View>
 
-      <ScrollView
+      {/* FlatList draws only the cards on screen (instead of all 50 at once). */}
+      <FlatList
+        data={displayedRestaurants}
+        keyExtractor={(resto) => resto.id}
+        renderItem={({ item: resto }) => (
+          <RestaurantCard
+            restaurant={resto}
+            onPress={() =>
+              router.push(`/(app)/(client)/restaurant/${resto.id}` as any)
+            }
+          />
+        )}
+        initialNumToRender={6}
+        maxToRenderPerBatch={6}
+        windowSize={7}
+        keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
-      >
+        ListHeaderComponent={
+      <>
         {/* Section Header */}
         {selectedFilter === "favorites" ? (
           <View style={styles.headlineSection}>
@@ -185,14 +202,15 @@ export default function RestaurantsListScreen() {
               <Text style={styles.popularTitle}>Marques populaires</Text>
             </View>
 
-            <ScrollView
+            <FlatList
               horizontal
+              data={restaurants}
+              keyExtractor={(resto) => resto.id}
+              initialNumToRender={6}
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.popularBrandsScroll}
-            >
-              {restaurants.map((resto) => (
+              renderItem={({ item: resto }) => (
                 <TouchableOpacity
-                  key={resto.id}
                   style={styles.brandBubble}
                   onPress={() =>
                     router.push(`/(app)/(client)/restaurant/${resto.id}` as any)
@@ -203,7 +221,9 @@ export default function RestaurantsListScreen() {
                     <Image
                       source={{ uri: resto.cover_image }}
                       style={styles.brandLogoImg}
-                      resizeMode="cover"
+                      contentFit="cover"
+                      cachePolicy="memory-disk"
+                      transition={150}
                     />
                   </View>
                   <Text style={styles.brandName} numberOfLines={1}>
@@ -213,8 +233,9 @@ export default function RestaurantsListScreen() {
                     <Text style={styles.brandPromoText}>Gratuit</Text>
                   </View>
                 </TouchableOpacity>
-              ))}
-            </ScrollView>
+              )}
+            />
+
           </View>
         )}
 
@@ -252,17 +273,9 @@ export default function RestaurantsListScreen() {
               </TouchableOpacity>
             </View>
           )}
-
-        {displayedRestaurants.map((resto) => (
-          <RestaurantCard
-            key={resto.id}
-            restaurant={resto}
-            onPress={() =>
-              router.push(`/(app)/(client)/restaurant/${resto.id}` as any)
-            }
-          />
-        ))}
-      </ScrollView>
+      </>
+        }
+      />
 
       {/* Floating Cart Button */}
       <CartFloatingButton />

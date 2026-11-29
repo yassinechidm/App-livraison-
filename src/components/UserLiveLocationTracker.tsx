@@ -2,15 +2,8 @@ import { GOOGLE_MAPS_API_KEY, hasGoogleMapsKey } from "@/constants/Maps";
 import * as Location from "expo-location";
 import { MapPin, Navigation } from "lucide-react-native";
 import React, { useEffect, useRef, useState } from "react";
-import {
-    ActivityIndicator,
-    Image,
-    Platform,
-    StyleSheet,
-    Text,
-    View,
-    ViewStyle,
-} from "react-native";
+import { ActivityIndicator, Platform, StyleSheet, Text, View, ViewStyle } from "react-native";
+import { Image } from "expo-image";
 import type { Region } from "react-native-maps";
 
 // Safe dynamic require for react-native-maps to prevent web runtime crash:
@@ -248,7 +241,7 @@ export const UserLiveLocationTracker: React.FC<
           uri: `https://maps.googleapis.com/maps/api/staticmap?center=${userCoords.latitude},${userCoords.longitude}&zoom=16&size=600x400&scale=2&maptype=roadmap&markers=color:blue%7C${userCoords.latitude},${userCoords.longitude}&key=${GOOGLE_MAPS_API_KEY}`,
         }}
         style={StyleSheet.absoluteFill}
-        resizeMode="cover"
+        contentFit="cover" cachePolicy="memory-disk" transition={150}
       />
       <View style={styles.webGridOverlay} />
 

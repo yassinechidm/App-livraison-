@@ -25,19 +25,8 @@ import {
     X
 } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import {
-    Alert,
-    Image,
-    Modal,
-    RefreshControl,
-    ScrollView,
-    StyleSheet,
-    Switch,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-} from "react-native";
+import { Alert, Modal, RefreshControl, ScrollView, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Image } from "expo-image";
 
 export default function AdminProductsScreen() {
   const [activeTab, setActiveTab] = useState<"restaurants" | "market">(
@@ -614,7 +603,7 @@ export default function AdminProductsScreen() {
                     <Image
                       source={{ uri: selectedRestoForMenu.cover_image }}
                       style={styles.restoBannerImg}
-                      resizeMode="cover"
+                      contentFit="cover" cachePolicy="memory-disk" transition={150}
                     />
                     <View style={{ flex: 1 }}>
                       <Text style={styles.restoBannerName}>
@@ -677,7 +666,7 @@ export default function AdminProductsScreen() {
                         <Image
                           source={{ uri: dish.image_url }}
                           style={styles.dishThumb}
-                          resizeMode="cover"
+                          contentFit="cover" cachePolicy="memory-disk" transition={150}
                         />
 
                         <View style={styles.dishInfo}>
@@ -792,7 +781,7 @@ export default function AdminProductsScreen() {
                       <Image
                         source={{ uri: resto.cover_image }}
                         style={styles.restoCoverThumb}
-                        resizeMode="cover"
+                        contentFit="cover" cachePolicy="memory-disk" transition={150}
                       />
 
                       <View style={styles.restoDetails}>

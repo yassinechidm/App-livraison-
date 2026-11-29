@@ -2,7 +2,7 @@ import Colors from "@/constants/Colors";
 import { authService } from "@/services/auth.service";
 import { orderService } from "@/services/order.service";
 import { useLanguage } from "@/src/context/LanguageContext";
-import { User } from "@supabase/supabase-js";
+import { User } from "@/types/session.types";
 import * as ImagePicker from "expo-image-picker";
 import * as SecureStore from "expo-secure-store";
 import {
@@ -23,20 +23,8 @@ import {
     Zap
 } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import {
-    Alert,
-    Dimensions,
-    Image,
-    Modal,
-    Platform,
-    ScrollView,
-    StyleSheet,
-    Switch,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-} from "react-native";
+import { Alert, Dimensions, Modal, Platform, ScrollView, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Image } from "expo-image";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
@@ -403,7 +391,7 @@ export default function CourierProfileScreen() {
               accessibilityLabel="Changer la photo de profil"
             >
               {profilePhoto ? (
-                <Image
+                <Image cachePolicy="memory-disk"
                   source={{ uri: profilePhoto }}
                   style={styles.avatarImage}
                 />
@@ -599,7 +587,7 @@ export default function CourierProfileScreen() {
               accessibilityLabel="Modifier photo profil"
             >
               {profilePhoto ? (
-                <Image
+                <Image cachePolicy="memory-disk"
                   source={{ uri: profilePhoto }}
                   style={styles.galleryImage}
                 />
@@ -623,7 +611,7 @@ export default function CourierProfileScreen() {
             {/* Uploaded Vehicle & Gear Photos */}
             {vehiclePhotos.map((photoUri, index) => (
               <View key={index} style={styles.galleryThumbnailCard}>
-                <Image source={{ uri: photoUri }} style={styles.galleryImage} />
+                <Image cachePolicy="memory-disk" source={{ uri: photoUri }} style={styles.galleryImage} />
                 <TouchableOpacity
                   style={styles.deletePhotoBtn}
                   onPress={() => handleRemoveVehiclePhoto(index)}

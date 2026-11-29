@@ -1,0 +1,19 @@
+# Quickly — test backend on Cloudflare (replaces Supabase for the test copy of the app).
+name = "quickly-essai"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "quickly-essai"
+# From `npx wrangler d1 create quickly-essai` (see ESSAI-CLOUDFLARE.md).
+database_id = "5f7788bd-6d74-4c1a-9e41-ff282d5d6937"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "quickly-essai-files"
+
+[vars]
+# Test mode: no SMS / WhatsApp is sent; this code signs you in with any phone number.
+TEST_OTP_CODE = "123456"
+# JWT_SECRET is a secret: in .dev.vars for local testing, `npx wrangler secret put JWT_SECRET` online.

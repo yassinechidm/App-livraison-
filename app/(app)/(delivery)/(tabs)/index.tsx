@@ -17,16 +17,8 @@ import {
     User,
 } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import {
-    Alert,
-    Image,
-    RefreshControl,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-} from "react-native";
+import { Alert, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image } from "expo-image";
 
 export default function CourierOrdersFeedScreen() {
   const router = useRouter();
@@ -233,7 +225,7 @@ export default function CourierOrdersFeedScreen() {
                     <Image
                       source={{ uri: order.prescription_image_url }}
                       style={styles.prescriptionThumb}
-                      resizeMode="cover"
+                      contentFit="cover" cachePolicy="memory-disk" transition={150}
                     />
                     <View style={styles.zoomOverlay}>
                       <FileText

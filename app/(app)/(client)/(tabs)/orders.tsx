@@ -23,20 +23,8 @@ import {
     X,
 } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import {
-    Alert,
-    Dimensions,
-    Image,
-    Linking,
-    Modal,
-    RefreshControl,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-} from "react-native";
+import { Alert, Dimensions, Linking, Modal, RefreshControl, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Image } from "expo-image";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
@@ -525,7 +513,7 @@ export function ClientOrdersView({
                               <Image
                                 source={{ uri: order.prescription_image_url }}
                                 style={styles.prescriptionThumb}
-                                resizeMode="cover"
+                                contentFit="cover" cachePolicy="memory-disk" transition={150}
                               />
                               <View style={styles.zoomOverlay}>
                                 <FileText

@@ -362,6 +362,8 @@ if (typeof supabase?.channel === 'function') {
             if (updated.price !== undefined) {
               cartService.syncItemPrice(updated.id, Number(updated.price));
             }
+          } else {
+            invalidateCatalogue(); // dish added or removed: reload on next read
           }
           notifyAll();
         }
@@ -388,7 +390,11 @@ if (typeof supabase?.channel === 'function') {
                 promo_badge: updated.promo_badge ?? DYNAMIC_RESTAURANTS[idx].promo_badge,
                 is_open: updated.is_active !== undefined ? updated.is_active : DYNAMIC_RESTAURANTS[idx].is_open,
               };
+            } else {
+              invalidateCatalogue();
             }
+          } else {
+            invalidateCatalogue(); // restaurant added or removed: reload on next read
           }
           notifyAll();
         }
@@ -456,6 +462,39 @@ function mapRestaurantRow(r: any): Restaurant {
   };
 }
 
+const CATALOGUE_TTL_MS = 5 * 60 * 1000;
+let catalogueFetchedAt = 0;
+let catalogueRequest: Promise<void> | null = null;
+
+function invalidateCatalogue() {
+  catalogueFetchedAt = 0;
+}
+
+function loadCatalogue(): Promise<void> {
+  if (Date.now() - catalogueFetchedAt < CATALOGUE_TTL_MS) return Promise.resolve();
+  // Screens asking at the same time share one download.
+  if (!catalogueRequest) {
+    catalogueRequest = (async () => {
+      try {
+        const { data, error } = await (supabase as any)
+          .from('restaurants')
+          .select('*, restaurant_menu_items(*)')
+          .eq('is_active', true)
+          .order('created_at', { ascending: false });
+        if (!error && data && data.length > 0) {
+          DYNAMIC_RESTAURANTS = data.map(mapRestaurantRow);
+          catalogueFetchedAt = Date.now();
+        }
+      } catch {
+        // Offline: keep the list we already have
+      } finally {
+        catalogueRequest = null;
+      }
+    })();
+  }
+  return catalogueRequest;
+}
+
 function filterRestaurantList(list: Restaurant[], filterId?: string, searchQuery?: string): Restaurant[] {
   return list.filter((r) => {
     if (searchQuery && searchQuery.trim()) {
@@ -499,24 +538,10 @@ export const restaurantService = {
     };
   },
 
+  // The catalogue is downloaded once and kept in memory: filters and search run on the phone.
+  // Live updates keep it current; it is reloaded after CATALOGUE_TTL_MS or when a restaurant is added or removed.
   async getRestaurants(filterId?: string, searchQuery?: string): Promise<Restaurant[]> {
-    try {
-      // Direct query to Supabase PostgreSQL database
-      const { data, error } = await (supabase as any)
-        .from('restaurants')
-        .select('*, restaurant_menu_items(*)')
-        .eq('is_active', true)
-        .order('created_at', { ascending: false });
-
-      if (!error && data && data.length > 0) {
-        const formatted: Restaurant[] = data.map(mapRestaurantRow);
-        DYNAMIC_RESTAURANTS = formatted;
-        return filterRestaurantList(formatted, filterId, searchQuery);
-      }
-    } catch {
-      // Fallback below
-    }
-
+    await loadCatalogue();
     return filterRestaurantList(DYNAMIC_RESTAURANTS, filterId, searchQuery);
   },
 
@@ -538,6 +563,11 @@ export const restaurantService = {
   },
 
   async getRestaurantById(id: string): Promise<Restaurant | undefined> {
+    // Already in the fresh catalogue: open the restaurant without waiting for the network.
+    if (Date.now() - catalogueFetchedAt < CATALOGUE_TTL_MS) {
+      const cached = DYNAMIC_RESTAURANTS.find((r) => r.id === id);
+      if (cached) return cached;
+    }
     try {
       const { data, error } = await (supabase as any)
         .from('restaurants')

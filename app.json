@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Quickly Livraison",
-    "slug": "quickly-livraison",
+    "name": "Quickly Essai",
+    "slug": "quickly-essai",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -18,7 +18,7 @@
       }
     },
     "android": {
-      "package": "com.quickly.livraison",
+      "package": "com.quickly.essai",
       "config": {
         "googleMaps": {
           "apiKey": "AIzaSyDWlDCjLf_BL85fhXhdLHOqOvgVKSjVbbw"
@@ -47,8 +47,9 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "9be52026-bd11-4159-b27e-2e0d2b8d9001"
+        "projectId": "f4e497d6-dd9a-4cde-b51d-8b26e153aefe"
       }
-    }
+    },
+    "owner": "achraf_tk6"
   }
 }

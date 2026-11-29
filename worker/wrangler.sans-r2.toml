@@ -1,0 +1,14 @@
+# Same as wrangler.toml but without the R2 bucket, for deploying before R2 is turned on in the
+# Cloudflare dashboard. Prescription upload is refused with a clear message; everything else works.
+# Deploy with:  npm run deploy:sans-r2      Once R2 is on: create the bucket, then  npm run deploy
+name = "quickly-essai"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "quickly-essai"
+database_id = "5f7788bd-6d74-4c1a-9e41-ff282d5d6937"
+
+[vars]
+TEST_OTP_CODE = "123456"

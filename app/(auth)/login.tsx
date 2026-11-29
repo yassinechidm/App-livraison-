@@ -2,19 +2,8 @@ import { sanitizeEmail, sanitizePhone } from "@/lib/sanitize";
 import { Link, useRouter } from "expo-router";
 import { ChevronDown, ChevronUp, MapPin } from "lucide-react-native";
 import { useState } from "react";
-import {
-    Alert,
-    Dimensions,
-    Image,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-} from "react-native";
+import { Alert, Dimensions, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Image } from "expo-image";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
 import Colors from "../../constants/Colors";
@@ -246,7 +235,7 @@ export default function LoginScreen() {
               <Image
                 source={require("@/assets/images/whatsapp_icon.png")}
                 style={styles.whatsAppIconImage}
-                resizeMode="contain"
+                contentFit="contain" cachePolicy="memory-disk" transition={150}
               />
               <Text style={styles.whatsAppButtonText}>
                 {isLoadingWhatsApp
@@ -273,7 +262,7 @@ export default function LoginScreen() {
             <Image
               source={require("../../assets/images/google_custom.png")}
               style={styles.socialImageIcon}
-              resizeMode="contain"
+              contentFit="contain" cachePolicy="memory-disk" transition={150}
             />
             <Text style={styles.socialText}>Google</Text>
           </TouchableOpacity>

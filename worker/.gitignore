@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.dev.vars
+# Real test passwords and the seed built from them stay on this computer (see scripts/test-accounts.example.mjs).
+scripts/test-accounts.mjs
+seed.sql

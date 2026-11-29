@@ -102,9 +102,10 @@ export default function AdminDashboardScreen() {
         );
       });
 
+    // Live updates already refresh the dashboard; this full reload is only a safety net.
     const interval = setInterval(() => {
       loadDashboard();
-    }, 3000);
+    }, 30000);
 
     return () => {
       unsubscribe();

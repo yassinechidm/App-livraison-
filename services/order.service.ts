@@ -671,11 +671,16 @@ export const orderService = {
 };
 
 function _mergeOrders(dbOrders: Order[]) {
-  const existingNumbers = new Set(SHARED_ORDERS.map((o) => o.order_number));
+  // Essai Cloudflare fix: the server copy wins, so status / courier changes show up.
+  // (Before, an order already in memory was never updated and stayed on its first status.)
+  const indexByNumber = new Map(SHARED_ORDERS.map((o, i) => [o.order_number, i]));
   for (const dbo of dbOrders) {
-    if (!existingNumbers.has(dbo.order_number)) {
+    const index = indexByNumber.get(dbo.order_number);
+    if (index === undefined) {
+      indexByNumber.set(dbo.order_number, SHARED_ORDERS.length);
       SHARED_ORDERS.push(dbo);
-      existingNumbers.add(dbo.order_number);
+    } else {
+      SHARED_ORDERS[index] = { ...SHARED_ORDERS[index], ...dbo };
     }
   }
   // Sort descending by created_at

@@ -17,15 +17,8 @@ import {
     Truck
 } from "lucide-react-native";
 import { useCallback, useEffect, useState } from "react";
-import {
-    Image,
-    Platform,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-} from "react-native";
+import { Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image } from "expo-image";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ClientOrdersView } from "./orders";
 
@@ -482,7 +475,7 @@ export default function CartScreen() {
                   <Image
                     source={{ uri: item.product.image_url }}
                     style={styles.itemThumb}
-                    resizeMode="cover"
+                    contentFit="cover" cachePolicy="memory-disk" transition={150}
                   />
                 )}
 
@@ -582,7 +575,7 @@ export default function CartScreen() {
                   <Image
                     source={{ uri: suggestion.image_url }}
                     style={styles.crossSellImg}
-                    resizeMode="cover"
+                    contentFit="cover" cachePolicy="memory-disk" transition={150}
                   />
                   <Text style={styles.crossSellName} numberOfLines={1}>
                     {suggestion.name}

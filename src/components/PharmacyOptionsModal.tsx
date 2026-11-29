@@ -18,22 +18,8 @@ import {
   X,
 } from "lucide-react-native";
 import React, { useState } from "react";
-import {
-  ActivityIndicator,
-  Alert,
-  Dimensions,
-  Image,
-  KeyboardAvoidingView,
-  Linking,
-  Modal,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { ActivityIndicator, Alert, Dimensions, KeyboardAvoidingView, Linking, Modal, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Image } from "expo-image";
 
 export const COMPANY_PHARMACY_PHONE = "+212 5 36 60 00 00";
 export const COMPANY_PHARMACY_PHONE_DISPLAY = "+212 5 36 60 00 00";
@@ -542,7 +528,7 @@ export const PharmacyOptionsModal: React.FC<PharmacyOptionsModalProps> = ({
                       <Image
                         source={{ uri: selectedImage }}
                         style={styles.previewImage}
-                        resizeMode="cover"
+                        contentFit="cover" cachePolicy="memory-disk" transition={150}
                       />
                       <View style={styles.previewBadge}>
                         <CheckCircle2

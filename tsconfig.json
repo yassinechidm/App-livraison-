@@ -21,7 +21,8 @@
   "exclude": [
     "node_modules",
     "supabase/functions",
-    "next-backend"
+    "next-backend",
+    "worker"
   ],
   "extends": "expo/tsconfig.base"
 }

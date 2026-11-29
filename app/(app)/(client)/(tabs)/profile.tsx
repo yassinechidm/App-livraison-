@@ -7,7 +7,7 @@ import {
 } from "@/lib/sanitize";
 import { authService } from "@/services/auth.service";
 import { LANGUAGE_OPTIONS, useLanguage } from "@/src/context/LanguageContext";
-import { User } from "@supabase/supabase-js";
+import { User } from "@/types/session.types";
 import { useRouter } from "expo-router";
 import {
     ArrowLeft,

@@ -1,17 +1,8 @@
 import { useLanguage } from "@/src/context/LanguageContext";
 import { FileText, Phone, X } from "lucide-react-native";
 import React from "react";
-import {
-    Dimensions,
-    Image,
-    Linking,
-    Modal,
-    Platform,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-} from "react-native";
+import { Dimensions, Linking, Modal, Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image } from "expo-image";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 interface PrescriptionImageViewerModalProps {
@@ -83,7 +74,7 @@ export const PrescriptionImageViewerModal: React.FC<
           <Image
             source={{ uri: imageUrl }}
             style={styles.fullImage}
-            resizeMode="contain"
+            contentFit="contain" cachePolicy="memory-disk" transition={150}
           />
         </View>
 

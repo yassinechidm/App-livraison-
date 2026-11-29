@@ -1,5 +1,6 @@
 import React from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image } from 'expo-image';
 import Colors from '../../constants/Colors';
 import { MenuItem } from '../../types/restaurant.types';
 import QuantitySelector from './QuantitySelector';
@@ -60,7 +61,7 @@ export default function MenuItemRow({
         <Image
           source={{ uri: item.image_url }}
           style={[styles.image, !isAvailable && styles.imageDisabled]}
-          resizeMode="cover"
+          contentFit="cover" cachePolicy="memory-disk" transition={150}
         />
 
         {!isAvailable ? (

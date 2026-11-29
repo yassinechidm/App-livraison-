@@ -1,11 +1,5 @@
-import {
-    Image,
-    ImageStyle,
-    StyleSheet,
-    Text,
-    View,
-    ViewStyle,
-} from "react-native";
+import { ImageStyle, StyleSheet, Text, View, ViewStyle } from "react-native";
+import { Image } from "expo-image";
 import Colors from "../../constants/Colors";
 
 interface LogoProps {
@@ -53,7 +47,7 @@ export default function Logo({
             },
             imageStyle,
           ]}
-          resizeMode="contain"
+          contentFit="contain" cachePolicy="memory-disk" transition={150}
         />
       </View>
       {showText && (

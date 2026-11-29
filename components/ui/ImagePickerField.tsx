@@ -1,13 +1,6 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  Image,
-  TouchableOpacity,
-  StyleSheet,
-  Platform,
-  ScrollView,
-} from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Platform, ScrollView } from 'react-native';
+import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import Colors from '../../constants/Colors';
 
@@ -112,7 +105,7 @@ export default function ImagePickerField({
             <Image
               source={{ uri: value }}
               style={styles.previewImage}
-              resizeMode="cover"
+              contentFit="cover" cachePolicy="memory-disk" transition={150}
             />
             <TouchableOpacity
               style={styles.removeBtn}

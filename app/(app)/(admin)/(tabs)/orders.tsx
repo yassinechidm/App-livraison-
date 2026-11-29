@@ -21,17 +21,8 @@ import {
     X,
 } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import {
-    Alert,
-    Image,
-    Modal,
-    RefreshControl,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-} from "react-native";
+import { Alert, Modal, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image } from "expo-image";
 
 const STATUS_FILTERS: (OrderStatus | "ALL")[] = [
   "ALL",
@@ -67,10 +58,10 @@ export default function AdminOrdersScreen() {
     const unsubscribe = orderService.subscribe(() => {
       loadData();
     });
-    // Poll every 3 seconds to catch cross-tab / same-tab localStorage changes
+    // Live updates already reload the list; this full reload is only a safety net.
     const interval = setInterval(() => {
       loadData();
-    }, 3000);
+    }, 30000);
     return () => {
       unsubscribe();
       clearInterval(interval);
@@ -361,7 +352,7 @@ export default function AdminOrdersScreen() {
                     <Image
                       source={{ uri: order.prescription_image_url }}
                       style={styles.prescriptionThumb}
-                      resizeMode="cover"
+                      contentFit="cover" cachePolicy="memory-disk" transition={150}
                     />
                     <View style={styles.zoomOverlay}>
                       <FileText

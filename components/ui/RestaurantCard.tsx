@@ -1,13 +1,7 @@
 import { Clock3, Heart, MapPin, Star } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import {
-    Image,
-    Platform,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-} from "react-native";
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image } from "expo-image";
 import Colors from "../../constants/Colors";
 import { favoritesService } from "../../services/favorites.service";
 import { Restaurant } from "../../types/restaurant.types";
@@ -45,7 +39,7 @@ export default function RestaurantCard({
         <Image
           source={{ uri: restaurant.cover_image }}
           style={styles.coverImage}
-          resizeMode="cover"
+          contentFit="cover" cachePolicy="memory-disk" transition={150}
         />
         {(restaurant.promo_badge || restaurant.delivery_fee_promo) && (
           <View
